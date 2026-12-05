@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import biblioteca.ComponenteCatalogo.Categoria;
+
 final class Biblioteca {
     private final List<Libro> libros = new ArrayList<>();
     private final Map<String, Ejemplar> ejemplares = new LinkedHashMap<>();
@@ -45,18 +47,16 @@ final class Biblioteca {
     }
 
     String mostrarCatalogo() {
-        Map<String, List<Ejemplar>> categorias = new LinkedHashMap<>();
+        Map<String, Categoria> categorias = new LinkedHashMap<>();
         for (Ejemplar ejemplar : ejemplares.values()) {
-            String clave = ejemplar.categoria().toLowerCase(Locale.ROOT);
-            categorias.computeIfAbsent(clave, nombre -> new ArrayList<>()).add(ejemplar);
+            String nombre = ejemplar.categoria();
+            String clave = nombre.toLowerCase(Locale.ROOT);
+            categorias.computeIfAbsent(clave, categoria -> new Categoria(nombre)).agregar(ejemplar);
         }
 
         StringBuilder texto = new StringBuilder("Catálogo de la biblioteca\n");
-        for (List<Ejemplar> grupo : categorias.values()) {
-            texto.append("  Categoría: ").append(grupo.getFirst().categoria()).append('\n');
-            for (Ejemplar ejemplar : grupo) {
-                texto.append("    ").append(ejemplar.ficha()).append('\n');
-            }
+        for (ComponenteCatalogo categoria : categorias.values()) {
+            categoria.listar(texto, "  ");
         }
         return texto.toString();
     }

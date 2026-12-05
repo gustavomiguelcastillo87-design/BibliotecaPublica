@@ -16,6 +16,7 @@ Sistema de consola en Java para gestionar el catálogo, los préstamos, las devo
 | --- | --- | --- |
 | Creacional | [Factory Method](src/biblioteca/Usuario.java) | Cada tipo de usuario (estudiante, docente o externo) crea su política de plazo y multa. |
 | Estructural | [Decorator](src/biblioteca/Prestamo.java) | Agrega al préstamo renovación prioritaria, envío a domicilio o ambos. |
+| Estructural | [Composite](src/biblioteca/ComponenteCatalogo.java) | Cada categoría agrupa ejemplares y delega en ellos la impresión de sus fichas mediante `listar()`. |
 | Comportamiento | [State](src/biblioteca/Ejemplar.java) | El ejemplar puede estar disponible, reservado, prestado o vencido. Su estado determina las operaciones permitidas. |
 | Comportamiento | [Observer](src/biblioteca/ReservasEjemplar.java) | Cuando se devuelve un ejemplar con reservas, la primera de la cola pasa a **Listo para retirar**. |
 

@@ -3,8 +3,9 @@ package biblioteca;
 import java.time.LocalDate;
 import java.util.List;
 
+// Composite — Hoja del catálogo.
 // State — Contexto.
-final class Ejemplar {
+final class Ejemplar implements ComponenteCatalogo {
     private final String codigo;
     private final Libro libro;
     private final ReservasEjemplar reservas = new ReservasEjemplar();
@@ -24,8 +25,10 @@ final class Ejemplar {
         return libro.categoria();
     }
 
-    String ficha() {
-        return referencia() + " | " + libro.autor() + " | " + estado.nombre();
+    @Override
+    public void listar(StringBuilder texto, String sangria) {
+        texto.append(sangria).append(referencia()).append(" | ").append(libro.autor())
+                .append(" | ").append(estado.nombre()).append('\n');
     }
 
     Prestamo prestar(Usuario usuario, Prestamo.Detalle detalle, LocalDate fecha) {
